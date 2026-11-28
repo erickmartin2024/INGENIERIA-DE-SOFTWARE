@@ -11,11 +11,6 @@ Este repositorio contiene el incremento funcional correspondiente al **Sprint 1 
 - **HU-03 · Registrar un objeto perdido**: Formulario con validación de campos obligatorios (categoría, fecha aproximada, lugar del campus y descripción), creación de reporte en estado `Perdido` con asiento inicial de historial y consulta posterior en *Mis reportes*.
 - **HU-04 · Adjuntar una fotografía al reporte de pérdida**: Carga opcional de imagen (clic o arrastrar y soltar) con validación de firma binaria (`JPG` o `PNG`), límite máximo de `5 MB`, vista previa y visualización en el detalle del reporte.
 
-## Ejecución local
-
-1. Clona este repositorio o descarga los archivos.
-2. Abre `index.html` directamente en un navegador moderno (Chrome o Edge) con almacenamiento local (`localStorage`) habilitado, o sírvelo mediante cualquier servidor estático local.
-
 ## Cuentas de demostración
 
 Contraseña común de prueba para todas las cuentas: `Recupera01!`
