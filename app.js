@@ -97,6 +97,7 @@ function login() {
   root.innerHTML = `
       <main class="login">
         <section class="brand">
+          <span class="campus">Universidad de Lima · Campus Monterrico</span>
           <h1>RecuperaULima</h1>
           <p>Reporta, busca y recupera tus objetos perdidos dentro del campus de la Universidad de Lima.</p>
           <small>La entrega de los objetos es siempre presencial en la oficina de objetos perdidos.</small>
@@ -114,6 +115,7 @@ function login() {
               </label>
               <button>Ingresar</button>
             </form>
+            <p class="login-note">Acceso exclusivo para integrantes con cuenta institucional habilitada.</p>
             <details>
               <summary>Cuentas de demostración</summary>${accounts.map(a => '<p><b>' + a.role + '</b><br>' + a.mail + '</p>').join('')}
               <p>Contraseña de prueba: <b>Recupera01!</b>
@@ -184,17 +186,17 @@ function home(currentUser) {
         <section class="card">
           <h2><a href="#reportar">Reportar objeto perdido</a>
           </h2>
-          <p>Cuéntanos qué perdiste, dónde y cuándo.</p><a class="btn" href="#reportar">Reportar</a>
+          <p>Cuéntanos qué perdiste, dónde y cuándo ocurrió dentro del campus.</p><a class="btn" href="#reportar">Reportar</a>
         </section>
         <section class="card">
           <h2><a href="#mis-reportes">Mis reportes</a>
           </h2>
-          <p>Consulta el detalle de las pérdidas que registraste.</p><a href="#mis-reportes">Ver mis reportes</a>
+          <p>Consulta el detalle, la fotografía adjunta y el estado de las pérdidas que registraste.</p><a href="#mis-reportes">Ver mis reportes →</a>
         </section>
       </div>
       <section class="card">
         <h2>Mis reportes recientes</h2>${table(reports(currentUser).slice(0, 5))}</section>
-      <p class="notice">Tu rol: <b>${esc(currentUser.role)}</b>. El panel administrativo no está disponible para tu cuenta.</p>
+      <p class="notice">Tu rol actual es <b>${esc(currentUser.role)}</b>. El panel administrativo no está disponible para tu cuenta.</p>
     `;
 }
 const options = (values, caption) => '<option value="">' + caption + '</option>' + values.map(v => '<option>' + v + '</option>').join('');
@@ -374,7 +376,7 @@ function bindForm(currentUser) {
 function detail(currentUser, record) {
   const success = saved === record.id;
   saved = '';
-  return `${success ? '<p class="notice success" role="status">Tu reporte se guardó correctamente y ya está disponible para consulta.</p>' : ''}
+  return `${success ? '<p class="notice success" role="status">✓ Tu reporte se guardó correctamente y ya está disponible para consulta.</p>' : ''}
       <div class="row detail">
         <div class="photo">${record.photo ? '<img alt="Fotografía de ' + esc(record.title) + '" src="' + esc(record.photo) + '">' : 'Sin fotografía adjunta'}</div>
         <section class="card">
@@ -390,7 +392,7 @@ function detail(currentUser, record) {
             <dd>${esc(record.description)}</dd>
             <dt>Reportado por</dt>
             <dd>${esc(currentUser.name)}</dd>
-          </dl><a class="btn quiet" href="#mis-reportes">Mis reportes</a>
+          </dl><a class="btn quiet" href="#mis-reportes">← Volver a Mis reportes</a>
         </section>
       </div>
     `;
@@ -411,10 +413,16 @@ function render() {
     if (admin(currentUser)) {
       content = `
         <h1>Panel administrativo</h1>
-        <section class="card" style="margin-top:20px">
-          <h2>Bienvenido, Luis</h2>
+        <section class="card admin-card" style="margin-top:20px">
+          <div class="admin-head">
+            <b class="avatar avatar-soft">LR</b>
+            <div>
+              <h2>Bienvenido, Luis</h2>
+              <span class="small">Acceso verificado a la ruta protegida</span>
+            </div>
+          </div>
           <p>Tu cuenta tiene acceso al área administrativa de RecuperaULima.</p>
-          <small>Rol asignado: personal administrativo</small>
+          <span class="role-pill">Rol asignado: <b>personal administrativo</b></span>
         </section>
       `;
     } else {
